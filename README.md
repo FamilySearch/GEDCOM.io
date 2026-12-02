@@ -28,9 +28,8 @@ To change an archive:
 2. Run `python3 testfiles/build_gdz.py` from the repository's root. It rebuilds each archive whose folder changed.
 3. Commit the folder, the `.ged` file and the `.gdz` together.
 
-The pull request's checks confirm that the archive and its folder hold the same files with the same bytes, and that
-the `.ged` file and the archive's `gedcom.ged` agree, so every commit on `main` has them in step.
+If there is a conflict with another open pull request:
 
-If another pull request that changed the same archive merges first, yours will conflict on the `.gdz`, because Git
-can't merge two changes to a binary file. Merge `main` into your branch, keep both changes in the folder and the
-`.ged` file, run the script again, and commit the archive it builds.
+1. Merge all files from the other open pull request, except the `.gdz'
+2. Run the script again to regenerate the `.gdz`
+3. Push the changes
