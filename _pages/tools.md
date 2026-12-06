@@ -17,6 +17,7 @@ sidebar:
 | Web tool | — | <https://magikeygedcomconverter.azurewebsites.net/> | Website |
 | TypeScript | MIT | <https://github.com/thememorypalace/gedcom-tools> | Library and command-line tool |
 | Go | MIT | <https://github.com/cacack/gedcom-go> | Library |
+| Web tool | — | <https://ancestral-fire.com/tools/gedcom> | Browser-local converter (file stays on your device) |
 
 ## Tree tool to v7.0 exporters
 
@@ -24,6 +25,7 @@ sidebar:
 |------|------|------|-------|
 | FamilySearch | <https://familysearch.org/innovate/export> | Free | Exports the logged-in user and 8 generations of their immediate ancestors. |
 | TMG to GEDCOM | <https://www.tmgtogedcom.com> | Purchase | Exports GEDCOM 7 files from genealogy projects managed with The Master Genealogist (TMG). |
+| Ancestral Fire | <https://ancestral-fire.com> | Free | Imports a FamilySearch tree or GEDCOM 5.x/7.0 file and exports FamilySearch GEDCOM 7.0 or GEDZIP (.gdz). |
 
 ## v7.0 parsers
 
