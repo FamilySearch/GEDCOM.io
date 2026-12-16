@@ -873,6 +873,7 @@ As a guide for picking identifiers:
 | --------- | --------------- |
 | Used by a person when alive | `IDNO` |
 | Defined in a database of identifiers | `EXID` |
-| Programmatic unique identifier of a structure | `UID` |
 | User-chosen identifier of a structure | `REFN` |
+| Programmatic identifier of a structure within this datasets | Cross-reference identifier |
+| Programmatic unique identifier of a structure across all datasets | `UID` |
 
