@@ -821,3 +821,58 @@ both because they typically rely on human-memorable passphrases rather than larg
 and because they typically persist for much longer, perhaps long enough for the encryption techniques they used to be compromised.
 External encryption also has the disadvantage of requiring an external technique for communicating what encryption scheme was used,
 which is not covered by the FamilySearch GEDCOM 7 specification.
+
+
+## How do I store identification numbers?
+
+The specification provides six things that broadly store identifiers for parts of GEDCOM data:
+
+**Cross-reference identifiers** are intended to be purely internal tools for serializing pointers.
+They generally cannot be maintained when datasets are merged,
+meaning their value is effectively transient.
+
+**`REFN`** and **`UID`** both identify structures, not subjects, and are created during research, not found in historical documents.
+This makes them appropriate for describing elements of the current state of research.
+`REFN` is provided by users and are well-suited to communicating between researchers about which part of the research is being discussed. 
+`UID` is provided by an algorithm that guarantees uniqueness and are well-suited to programmatically tracking changes when merging forked research.
+
+**`IDNO`** and **`EXID`** both identify historical subjects and both are defined by an external authority.
+`IDNO` records a identifier used for a person during their life and may cite a historical source.
+`EXID` appeals to a modern authority, identified by a URI, and does not imply that the subject had that identifier in during their life.
+
+**`SSN`** is a somewhat odd case, having characteristics of both an `INDO` and an `EXID`.
+Like an `IDNO`, it is an identifier used by the person during their life;
+but it was issued by the Social Security Administration of the United States of America
+who also maintains those identifiers in a current registry as unique identifiers.
+The structure
+
+```gedcom
+1 SSN 123-45-6789
+2 NOTE This is a placeholder for all substructures
+```
+
+could be said to imply two other structures:
+
+```gedcom
+1 IDNO 123-45-6789
+2 TYPE SSN
+2 NOTE This is a placeholder for all substructures
+1 EXID 123-45-6789
+2 TYPE urn:oid:2.16.840.1.113883.4.1
+```
+
+The type above is a URI maintaiend by ITU-T and ISO/IEC to identify [United States (US) Social Security Numbers (SSN)](https://oid-base.com/get/2.16.840.1.113883.4.1).
+
+`SSN` being a GEDCOM structure type separate from `INDO` is an artefact of how GEDCOM 5.3 was presented:
+the GEDCOM 5.3 specification stated that each `IDNO` issuing authority should have its own tag, using `SSN` as an example,
+but no other authority-specific identifier tags were introduced.
+
+As a guide for picking identifiers:
+
+| Situation | Identifier type |
+| --------- | --------------- |
+| Used by a person when alive | `IDNO` |
+| Defined in a database of identifiers | `EXID` |
+| Programmatic unique identifier of a structure | `UID` |
+| User-chosen identifier of a structure | `REFN` |
+
