@@ -189,7 +189,7 @@ becomes this 7.0:
 1 OBJE @O1@
 
 0 @O1@ OBJE
-1 FILE file:///d//Media/1896-02-04-John-Smith.jpg
+1 FILE file:///d:/Media/1896-02-04-John-Smith.jpg
 2 FORM image/jpeg
 2 TITL John Smith, February 4, 1896
 ```
@@ -207,6 +207,18 @@ Similarly, the `FORM` tag must be converted correctly.  In the GEDCOM 5.5.1 MULT
 | pcx   | image/vnd.zbrush.pcx     |
 | tiff  | image/tiff               |
 | wav   | audio/wav                |
+
+## FILE paths
+
+FamilySearch GEDCOM 7.0 uses the [File Path data type](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html#file-path) for `FILE` payloads. Convert native paths to URLs, as in the Windows example above. Spaces and characters such as `#` and a literal `%` need percent-encoding when they are part of the filename. Non-ASCII characters can be written literally where the URL syntax permits, or percent-encoded as UTF-8 bytes.
+
+For data you intend to share, prefer relative file references. For example, for a file named `media/Müller #1%.jpg`:
+
+```
+1 FILE media/M%C3%BCller%20%231%25.jpg
+```
+
+In a standalone `.ged` file, resolve the relative URL against the directory containing the dataset. In a [GEDZIP](https://gedcom.io/specifications/FamilySearchGEDCOMv7.html#gedzip) file, the ZIP entry is named `media/Müller #1%.jpg` without percent-encoding. An importer should interpret the URL path to look up that exact entry name. Local `file:` URLs must not be used in GEDZIP files.
 
 ## Non-pointer SOUR Substructures
 
