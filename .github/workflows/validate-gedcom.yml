@@ -59,7 +59,7 @@ jobs:
 
       - name: Download GedValidate
         shell: pwsh
-        run: Invoke-WebRequest https://github.com/ArmidaleSoftware/gedcom7/releases/download/v1.6.2/Windows-Release-GedValidate.zip -OutFile GedValidate.zip
+        run: Invoke-WebRequest https://github.com/ArmidaleSoftware/gedcom7/releases/download/v1.7.0/Windows-Release-GedValidate.zip -OutFile GedValidate.zip
 
       - name: Unzip GedValidate
         shell: pwsh
@@ -69,3 +69,4 @@ jobs:
         shell: pwsh
         run: |
           .\${{env.BUILD_PLATFORM}}\GedValidate.exe .\GEDCOM-registries .\testfiles\gedcom70\
+          .\${{env.BUILD_PLATFORM}}\GedValidate.exe .\GEDCOM-registries .\testfiles\gedcom71\
